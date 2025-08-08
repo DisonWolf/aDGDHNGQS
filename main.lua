@@ -106,7 +106,9 @@ local PetGiftingService = ReplicatedStorage:WaitForChild("GameEvents"):WaitForCh
 
 local function getAllPets()
     local pets = {}
-    local backpack = player:FindFirstChild("Backpack") or player.Characterfor _, item in ipairs(backpack:GetChildren()) do
+    local backpack = player:FindFirstChild("Backpack") or player.Character
+
+    for _, item in ipairs(backpack:GetChildren()) do
         if item:IsA("Tool") then
             local weight, age = item.Name:match("%[(%d+%.%d+) KG%].*%[Age (%d+)%]")
             if weight and age then
